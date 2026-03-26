@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canteen Connect — The Insyder</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0A0A0A;
+    --chalk: #F8F5EE;
+    --green: #1A6B3C;
+    --green-mid: #228B50;
+    --green-light: #D4EFDF;
+    --green-pale: #EBF7F0;
+    --orange: #E8520A;
+    --orange-light: #FDE8D8;
+    --yellow: #F5C842;
+    --cream: #FFFDF7;
+    --grey: #6B6B6B;
+    --grey-light: #F0EDE6;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--chalk);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+
+  /* ── HERO ────────────────────────────────────────────────────────────── */
+  .hero {
+    background: var(--ink);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-circle {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.07);
+    top: -200px; right: -200px;
+  }
+  .hero-bg-circle-2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(26, 107, 60, 0.15);
+    bottom: -100px; left: -100px;
+  }
+  .hero-bg-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hero-nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--white);
+    letter-spacing: 0.1em;
+  }
+  .logo-dot { color: var(--orange); }
+
+  .nav-badge {
+    background: var(--orange);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+  }
+
+  .hero-body {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 4rem 2rem;
+    max-width: 1100px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(26, 107, 60, 0.3);
+    border: 1px solid rgba(34, 139, 80, 0.4);
+    color: #6EE89F;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .eyebrow-dot { width: 6px; height: 6px; background: #6EE89F; border-radius: 50%; display: inline-block; }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline .accent { color: var(--orange); }
+  .hero-headline .green-accent { color: #6EE89F; }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.7);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 1rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .hero-footer {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .hero-stat {
+    padding: 2rem 4rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 0.25rem;
+  }
+  .stat-num span { color: var(--orange); }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION SHELL ───────────────────────────────────────────────────── */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green);
+    border-left: 3px solid var(--green);
+    padding-left: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    color: var(--grey);
+    max-width: 680px;
+    line-height: 1.8;
+  }
+
+  /* ── PROBLEM SECTION ─────────────────────────────────────────────────── */
+  .problem-section { background: var(--white); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .problem-quote {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1.05;
+    color: var(--ink);
+    border-left: 5px solid var(--orange);
+    padding-left: 2rem;
+  }
+  .problem-quote .muted { color: rgba(10,10,10,0.3); }
+
+  .pain-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .pain-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.2rem 1.5rem;
+    background: var(--chalk);
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+  }
+  .pain-item.active { border-left-color: var(--orange); background: var(--orange-light); }
+  .pain-item.active .pain-title { color: var(--orange); }
+
+  .pain-icon {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .pain-icon.red { background: #FDE8D8; color: var(--orange); }
+  .pain-icon.grey { background: var(--grey-light); color: var(--grey); }
+
+  .pain-title { font-weight: 700; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .pain-desc { font-size: 0.83rem; color: var(--grey); line-height: 1.5; }
+
+  /* ── MARKET SECTION ──────────────────────────────────────────────────── */
+  .market-section { background: var(--green); color: var(--white); position: relative; overflow: hidden; }
+  .market-section .section-tag { color: #6EE89F; border-left-color: #6EE89F; }
+  .market-section .section-title { color: var(--white); }
+  .market-section .section-body { color: rgba(255,255,255,0.7); }
+
+  .market-bg-num {
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30vw;
+    line-height: 1;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .market-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .market-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 2rem 1.8rem;
+  }
+
+  .market-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.8rem;
+    line-height: 1;
+    color: var(--yellow);
+    margin-bottom: 0.4rem;
+  }
+
+  .market-card-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 0.5rem;
+  }
+
+  .market-card-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .market-highlight {
+    margin-top: 3rem;
+    background: var(--yellow);
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .mh-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .mh-text { color: var(--ink); }
+  .mh-title { font-weight: 800; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .mh-desc { font-size: 0.88rem; opacity: 0.7; line-height: 1.5; }
+
+  /* ── SOLUTION SECTION ────────────────────────────────────────────────── */
+  .solution-section { background: var(--chalk); }
+
+  .solution-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-bottom: 4rem;
+  }
+
+  .cc-logo-block {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .cc-logo-icon {
+    width: 64px; height: 64px;
+    background: var(--orange);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cc-logo-icon svg { width: 34px; height: 34px; fill: white; }
+
+  .cc-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .cc-name span { color: var(--orange); }
+
+  .cc-tagline {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .cc-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+  }
+  .badge-green { background: rgba(110, 232, 159, 0.2); color: #6EE89F; }
+  .badge-orange { background: rgba(232, 82, 10, 0.25); color: #FF9F73; }
+  .badge-white { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); }
+
+  .solution-text { padding-top: 1rem; }
+  .solution-text .section-body { max-width: 100%; margin-bottom: 2rem; }
+
+  .result-row {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .result-pill {
+    flex: 1;
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    text-align: center;
+  }
+
+  .rp-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .rp-label { font-size: 0.75rem; color: var(--grey); font-weight: 500; line-height: 1.3; }
+
+  /* ── FOUR PILLARS ────────────────────────────────────────────────────── */
+  .pillars-section { background: var(--white); }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .pillar-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .pillar-header {
+    padding: 2rem 2rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 0.85;
+    opacity: 0.15;
+    flex-shrink: 0;
+  }
+
+  .pillar-content {}
+  .pillar-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .pillar-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; line-height: 1; margin-bottom: 0.6rem; }
+  .pillar-desc { font-size: 0.85rem; color: var(--grey); line-height: 1.6; }
+
+  .pillar-items {
+    padding: 0 2rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .pillar-chip {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 3px;
+  }
+
+  .p1 { background: #EBF7F0; }
+  .p1 .pillar-tag, .p1 .pillar-title, .p1 .pillar-num { color: var(--green); }
+  .p1 .pillar-chip { background: var(--green-light); color: var(--green); }
+
+  .p2 { background: var(--orange-light); }
+  .p2 .pillar-tag, .p2 .pillar-title, .p2 .pillar-num { color: var(--orange); }
+  .p2 .pillar-chip { background: rgba(232,82,10,0.15); color: var(--orange); }
+
+  .p3 { background: #FDF8E7; }
+  .p3 .pillar-tag, .p3 .pillar-title, .p3 .pillar-num { color: #9A6F00; }
+  .p3 .pillar-chip { background: rgba(245,200,66,0.25); color: #9A6F00; }
+
+  .p4 { background: #EEF0FD; }
+  .p4 .pillar-tag, .p4 .pillar-title, .p4 .pillar-num { color: #3D4DB7; }
+  .p4 .pillar-chip { background: rgba(61,77,183,0.12); color: #3D4DB7; }
+
+  /* ── ROAD RUNNER ─────────────────────────────────────────────────────── */
+  .rr-section { background: var(--ink); color: var(--white); }
+  .rr-section .section-tag { color: var(--orange); border-left-color: var(--orange); }
+  .rr-section .section-title { color: var(--white); }
+  .rr-section .section-body { color: rgba(255,255,255,0.6); }
+
+  .rr-phases {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 3.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .rr-phase {
+    padding: 2rem 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .rr-phase:last-child { border-right: none; }
+
+  .rr-phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 0.9;
+    color: rgba(255,255,255,0.07);
+    margin-bottom: 0.5rem;
+  }
+
+  .rr-phase-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .rr-phase-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+
+  .rr-phase-desc {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .rr-phase-items { display: flex; flex-direction: column; gap: 0.3rem; }
+  .rr-item {
+    font-size: 0.73rem;
+    color: rgba(255,255,255,0.55);
+    padding-left: 0.8rem;
+    position: relative;
+    line-height: 1.4;
+  }
+  .rr-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .rr-active { background: rgba(232,82,10,0.08); }
+  .rr-active .rr-phase-title { color: var(--orange); }
+
+  /* ── WHY US ──────────────────────────────────────────────────────────── */
+  .why-section { background: var(--chalk); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .cred-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .cred-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    padding: 1.3rem 1.5rem;
+    background: var(--white);
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .cred-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    background: var(--green-light);
+  }
+
+  .cred-title { font-weight: 700; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.15rem; }
+  .cred-sub { font-size: 0.8rem; color: var(--grey); }
+
+  .brand-wall {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .bw-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 1.5rem;
+  }
+
+  .brand-logos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .brand-pill {
+    background: var(--chalk);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  .years-badge {
+    margin-top: 2rem;
+    background: var(--green);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .yb-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .yb-text { color: rgba(255,255,255,0.8); font-size: 0.88rem; line-height: 1.5; }
+
+  /* ── CASE STUDY SECTION ──────────────────────────────────────────────── */
+  .cs-section { background: var(--chalk); }
+
+  .cs-brand-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid rgba(0,0,0,0.07);
+  }
+
+  .cs-brand-badge {
+    background: var(--yellow);
+    border-radius: 10px;
+    padding: 0.6rem 1.4rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .cs-brand-meta { flex: 1; }
+  .cs-brand-name { font-weight: 800; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.2rem; }
+  .cs-brand-detail { font-size: 0.82rem; color: var(--grey); }
+
+  .cs-proof-tag {
+    background: var(--green);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2rem;
+    white-space: nowrap;
+  }
+
+  .cs-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* Stats strip */
+  .cs-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    background: var(--ink);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .cs-stat {
+    padding: 1.8rem 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .cs-stat:last-child { border-right: none; }
+
+  .cs-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--yellow);
+    margin-bottom: 0.3rem;
+  }
+
+  .cs-stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+
+  /* Activation details */
+  .cs-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .cs-detail-chip {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+
+  .cs-chip-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--grey);
+    margin-bottom: 0.3rem;
+  }
+
+  .cs-chip-val {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* What worked list */
+  .cs-worked-list { display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .cs-worked-item {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    padding: 1rem 1.1rem;
+    background: var(--white);
+    border-radius: 8px;
+    border-left: 3px solid var(--green);
+  }
+
+  .cs-worked-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--green);
+    opacity: 0.4;
+    flex-shrink: 0;
+    width: 20px;
+  }
+
+  .cs-worked-title { font-weight: 700; font-size: 0.85rem; color: var(--ink); margin-bottom: 0.15rem; }
+  .cs-worked-desc { font-size: 0.78rem; color: var(--grey); line-height: 1.45; }
+
+  /* Photo strip */
+  .cs-photo-strip {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0.6rem;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 340px;
+  }
+
+  .cs-photo {
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cs-photo-main { grid-row: 1 / 3; }
+
+  .cs-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.45) 0%, transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.8rem;
+  }
+
+  .cs-photo-caption {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Insight callout */
+  .cs-insight {
+    margin-top: 2.5rem;
+    background: var(--green);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .cs-insight-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  .cs-insight-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .cs-insight-text {
+    font-size: 0.83rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+
+  /* ── ROI SECTION ─────────────────────────────────────────────────────── */
+  .roi-section { background: var(--white); }
+
+  .roi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .roi-card {
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .roi-card-1 { background: var(--green); color: white; }
+  .roi-card-2 { background: var(--ink); color: white; }
+  .roi-card-3 { background: var(--orange-light); }
+
+  .roi-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+  }
+  .roi-card-3 .roi-icon { background: rgba(232,82,10,0.15); }
+
+  .roi-card-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .roi-card-1 .roi-card-num, .roi-card-2 .roi-card-num { color: var(--yellow); }
+  .roi-card-3 .roi-card-num { color: var(--orange); }
+
+  .roi-card-label { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .roi-card-1 .roi-card-label, .roi-card-2 .roi-card-label { color: rgba(255,255,255,0.9); }
+  .roi-card-3 .roi-card-label { color: var(--ink); }
+
+  .roi-card-desc { font-size: 0.82rem; line-height: 1.55; }
+  .roi-card-1 .roi-card-desc, .roi-card-2 .roi-card-desc { color: rgba(255,255,255,0.55); }
+  .roi-card-3 .roi-card-desc { color: var(--grey); }
+
+  /* ── STEPS SECTION ───────────────────────────────────────────────────── */
+  .steps-section { background: var(--chalk); }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 3rem;
+    position: relative;
+  }
+
+  .step-line {
+    position: absolute;
+    top: 2rem;
+    left: calc(12.5% + 16px);
+    right: calc(12.5% + 16px);
+    height: 2px;
+    background: repeating-linear-gradient(to right, var(--green) 0, var(--green) 8px, transparent 8px, transparent 16px);
+  }
+
+  .step-card {
+    padding: 0 1.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .step-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--ink); }
+  .step-desc { font-size: 0.8rem; color: var(--grey); line-height: 1.5; }
+
+  /* ── CTA ─────────────────────────────────────────────────────────────── */
+  .cta-section {
+    background: var(--orange);
+    text-align: center;
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .cta-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .cta-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .cta-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    max-width: 540px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-btn {
+    background: var(--white);
+    color: var(--orange);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1.2rem 3.5rem;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    position: relative;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────────────── */
+  footer {
+    background: #050505;
+    color: rgba(255,255,255,0.4);
+    padding: 3rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  footer .logo-text { font-size: 1.1rem; }
+
+  @media (max-width: 900px) {
+    section { padding: 4rem 2rem; }
+    .hero-nav, .hero-body { padding-left: 2rem; padding-right: 2rem; }
+    .hero-stat { padding: 1.5rem 2rem; }
+    .hero-footer { grid-template-columns: 1fr; }
+    .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .problem-grid, .solution-intro, .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .market-cards, .pillars-grid, .roi-grid { grid-template-columns: 1fr; }
+    .rr-phases { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr 1fr; }
+    .step-line { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-dots"></div>
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle-2"></div>
+
+  <nav class="hero-nav">
+    <div class="logo-text">THE INSYDER<span class="logo-dot">.</span></div>
+    <div class="nav-badge">Confidential — Marketing Strategy 2025</div>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Introducing Canteen Connect
+    </div>
+    <h1 class="hero-headline">
+      YOUR BRAND.<br>
+      <span class="accent">THEIR</span><br>
+      <span class="green-accent">CANTEEN.</span>
+    </h1>
+    <p class="hero-sub">
+      While your competitors fight over the same billboard space, Canteen Connect puts your brand inside Kenya's 5,500 school canteens — reaching 1.2 million high-value teen consumers at the exact moment they are ready to buy.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#solution" class="btn-primary">See the Strategy</a>
+      <a href="#market" class="btn-outline">View Market Data →</a>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <div class="hero-stat">
+      <div class="stat-num">KES <span>135</span>B</div>
+      <div class="stat-label">Total ISR Market Value Per Year</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num"><span>1.2</span>M</div>
+      <div class="stat-label">Middle-Class High School Buyers</div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num"><span>1,000</span>+</div>
+      <div class="stat-label">Schools in The Insyder Network</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROBLEM ═══════════════════════════════════════════════════════════ -->
+<section class="problem-section">
+  <div class="section-inner">
+    <div class="section-tag">The Problem</div>
+    <h2 class="section-title">Your sales are<br>under pressure.</h2>
+
+    <div class="problem-grid">
+      <div class="problem-quote">
+        "Budgets are<br>down. Targets<br>
+        <span class="muted">are not."</span>
+      </div>
+
+      <div class="pain-list">
+        <div class="pain-item active">
+          <div class="pain-icon red">↓</div>
+          <div>
+            <div class="pain-title">Marketing budgets keep shrinking</div>
+            <div class="pain-desc">Yet the board still expects double-digit growth. You need maximum impact per shilling spent.</div>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon grey">⊘</div>
+          <div>
+            <div class="pain-title">The same channels, the same results</div>
+            <div class="pain-desc">TV, billboards, social — your competitors are running the same playbook. Standing out is nearly impossible.</div>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon grey">≈</div>
+          <div>
+            <div class="pain-title">A massive market hiding in plain sight</div>
+            <div class="pain-desc">Kenya's in-school retail market is worth KES 135 billion annually. Almost no brand has a strategy for it.</div>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon grey">⟳</div>
+          <div>
+            <div class="pain-title">You need brand loyalty built young</div>
+            <div class="pain-desc">Teens who adopt a brand in school carry it for life. You are missing the most influential purchase window available.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARKET ════════════════════════════════════════════════════════════ -->
+<section class="market-section" id="market">
+  <div class="section-inner" style="position:relative; z-index:2;">
+    <div class="section-tag">The Opportunity</div>
+    <h2 class="section-title">A KES 135 billion<br>market. Uncontested.</h2>
+    <p class="section-body">
+      Kenya has 11,000 high schools and 4.5 million enrolled students. Of these, 1.2 million are middle-class consumers — LSM 7 to 12 — with budgeted, recurring pocket money that flows through school canteens three terms every year. This is not a niche. This is a mainstream retail channel that brands have simply not yet organised around.
+    </p>
+
+    <div class="market-cards">
+      <div class="market-card">
+        <div class="market-card-num">11,000</div>
+        <div class="market-card-label">High Schools in Kenya</div>
+        <div class="market-card-sub">5,500 of these have active canteens stocking 200+ SKUs across food, beverages, body care and household items.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-num">KES 3,000</div>
+        <div class="market-card-label">Pocket Money Per Term</div>
+        <div class="market-card-sub">The average middle-class student receives KES 1,000 per month for in-school purchases — budgeted, not discretionary.</div>
+      </div>
+      <div class="market-card">
+        <div class="market-card-num">45%</div>
+        <div class="market-card-label">Of Household Income to Education</div>
+        <div class="market-card-sub">Kenyan families are deeply invested in school spending. Pocket money alone accounts for over 25% of those education costs.</div>
+      </div>
+    </div>
+
+    <div class="market-highlight">
+      <div class="mh-num">KES 108B</div>
+      <div class="mh-text">
+        <div class="mh-title">In-school shopping alone — 9 months, 1.2M students</div>
+        <div class="mh-desc">Add KES 27B in back-to-school shopping (3 months × KES 9B/month) and the total market reaches KES 135 billion annually. A 1% share shift for your brand is worth over KES 1 billion in incremental sales.</div>
+      </div>
+    </div>
+  </div>
+  <div class="market-bg-num">135B</div>
+</section>
+
+<!-- ══ SOLUTION ══════════════════════════════════════════════════════════ -->
+<section class="solution-section" id="solution">
+  <div class="section-inner">
+    <div class="section-tag">The Solution</div>
+    <h2 class="section-title">Introducing<br>Canteen Connect.</h2>
+
+    <div class="solution-intro">
+      <div class="cc-logo-block">
+        <div class="cc-logo-icon">
+          <svg viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="8" width="26" height="18" rx="3"/>
+            <rect x="10" y="4" width="14" height="5" rx="2"/>
+            <rect x="8" y="14" width="18" height="2" rx="1" fill="rgba(255,255,255,0.5)"/>
+            <rect x="8" y="19" width="12" height="2" rx="1" fill="rgba(255,255,255,0.5)"/>
+          </svg>
+        </div>
+        <div>
+          <div class="cc-name">CANTEEN<br><span>CONNECT</span></div>
+          <div class="cc-tagline">By The Insyder · In-School Retail Division</div>
+        </div>
+        <div class="cc-badges">
+          <span class="badge badge-green">Distribution</span>
+          <span class="badge badge-orange">Activation</span>
+          <span class="badge badge-white">Loyalty</span>
+          <span class="badge badge-green">Branding</span>
+          <span class="badge badge-white">Digital</span>
+        </div>
+      </div>
+
+      <div class="solution-text">
+        <p class="section-body">
+          Canteen Connect is The Insyder's structured, end-to-end programme that takes your brand directly into Kenya's school canteens — getting you listed, branded, activated and selling within weeks, not months. It is built on 20 years of school access, relationships with 1,000 schools, and a proven activation model that turns canteen operators into your most loyal trade partners.
+        </p>
+        <p class="section-body" style="margin-top:1rem;">
+          This is not an awareness campaign. This is a sales channel — measurable, scalable, and compounding across every school term.
+        </p>
+        <div class="result-row" style="margin-top:2rem;">
+          <div class="result-pill">
+            <div class="rp-num">3</div>
+            <div class="rp-label">Sales cycles per year aligned to school terms</div>
+          </div>
+          <div class="result-pill">
+            <div class="rp-num">200+</div>
+            <div class="rp-label">SKUs per canteen — your category is already there</div>
+          </div>
+          <div class="result-pill">
+            <div class="rp-num">5,500</div>
+            <div class="rp-label">Active canteen distribution points</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOUR PILLARS ══════════════════════════════════════════════════════ -->
+<section class="pillars-section">
+  <div class="section-inner">
+    <div class="section-tag">The Strategy</div>
+    <h2 class="section-title">Four ways your brand<br>wins in-school.</h2>
+    <p class="section-body">Canteen Connect is built on four interconnected pillars that create year-round brand presence — not a single burst campaign, but a permanent commercial footprint inside the schools your consumers call home.</p>
+
+    <div class="pillars-grid">
+      <div class="pillar-card p1">
+        <div class="pillar-header">
+          <div class="pillar-num">01</div>
+          <div class="pillar-content">
+            <div class="pillar-tag">Distribution</div>
+            <div class="pillar-title">School Canteens</div>
+            <div class="pillar-desc">Your brand listed, branded and selling inside high school kiosks, college canteens and campus entertainment centres across Kenya.</div>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-chip">High school kiosks</span>
+          <span class="pillar-chip">College canteens</span>
+          <span class="pillar-chip">Campus entertainment</span>
+          <span class="pillar-chip">Kiosks around campus</span>
+        </div>
+      </div>
+
+      <div class="pillar-card p2">
+        <div class="pillar-header">
+          <div class="pillar-num">02</div>
+          <div class="pillar-content">
+            <div class="pillar-tag">Retail</div>
+            <div class="pillar-title">Back-to-School</div>
+            <div class="pillar-desc">Capture the family purchase decision before the term begins. We activate your brand at malls, supermarkets and shopping centres during peak BTS windows.</div>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-chip">Mall activations</span>
+          <span class="pillar-chip">Supermarket drives</span>
+          <span class="pillar-chip">Shopping centres</span>
+        </div>
+      </div>
+
+      <div class="pillar-card p3">
+        <div class="pillar-header">
+          <div class="pillar-num">03</div>
+          <div class="pillar-content">
+            <div class="pillar-tag">Experience</div>
+            <div class="pillar-title">In-Campus Moments</div>
+            <div class="pillar-desc">Emotional brand affinity built through high-energy in-campus events — moments teens will associate with your brand for years.</div>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-chip">Sports Opens</span>
+          <span class="pillar-chip">Drama Days</span>
+          <span class="pillar-chip">Vibanda Breakfast Storms</span>
+          <span class="pillar-chip">Entertainment centres</span>
+        </div>
+      </div>
+
+      <div class="pillar-card p4">
+        <div class="pillar-header">
+          <div class="pillar-num">04</div>
+          <div class="pillar-content">
+            <div class="pillar-tag">Loyalty</div>
+            <div class="pillar-title">Continuous Engagement</div>
+            <div class="pillar-desc">Between terms and across years, we keep your brand alive through competitions, loyalty programmes and digital communities that build advocacy at scale.</div>
+          </div>
+        </div>
+        <div class="pillar-items">
+          <span class="pillar-chip">Loyalty programmes</span>
+          <span class="pillar-chip">Competitions & prizes</span>
+          <span class="pillar-chip">Video sharing</span>
+          <span class="pillar-chip">Community building</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROAD RUNNER ════════════════════════════════════════════════════════ -->
+<section class="rr-section">
+  <div class="section-inner">
+    <div class="section-tag">The Engine</div>
+    <h2 class="section-title">Meet the<br>Road Runner.</h2>
+    <p class="section-body">
+      The Road Runner is our proprietary activation engine — the five-phase on-the-ground machine that turns strategy into real distribution, real branding and real sales inside schools. It moves fast, it moves everywhere, and it builds a brand footprint that competitors cannot copy overnight.
+    </p>
+
+    <div class="rr-phases">
+      <div class="rr-phase rr-active">
+        <div class="rr-phase-num">01</div>
+        <div class="rr-phase-icon" style="background:rgba(232,82,10,0.2);">📣</div>
+        <div class="rr-phase-title">Create Awareness</div>
+        <div class="rr-phase-desc">Launch events and retailer promos build excitement before the term begins.</div>
+        <div class="rr-phase-items">
+          <div class="rr-item">Retailer launch event</div>
+          <div class="rr-item">Retailer promo mechanics</div>
+        </div>
+      </div>
+
+      <div class="rr-phase">
+        <div class="rr-phase-num">02</div>
+        <div class="rr-phase-icon" style="background:rgba(255,255,255,0.07);">🤝</div>
+        <div class="rr-phase-title">Engage Retailers</div>
+        <div class="rr-phase-desc">Formal listing and school on-boarding turns canteen operators into trade partners.</div>
+        <div class="rr-phase-items">
+          <div class="rr-item">Product listing</div>
+          <div class="rr-item">School on-boarding</div>
+        </div>
+      </div>
+
+      <div class="rr-phase">
+        <div class="rr-phase-num">03</div>
+        <div class="rr-phase-icon" style="background:rgba(255,255,255,0.07);">🎨</div>
+        <div class="rr-phase-title">Brand the Space</div>
+        <div class="rr-phase-desc">Physical brand presence at every point of purchase creates salience at decision moments.</div>
+        <div class="rr-phase-items">
+          <div class="rr-item">Posters & danglers</div>
+          <div class="rr-item">Kiosk wall branding</div>
+        </div>
+      </div>
+
+      <div class="rr-phase">
+        <div class="rr-phase-num">04</div>
+        <div class="rr-phase-icon" style="background:rgba(255,255,255,0.07);">💰</div>
+        <div class="rr-phase-title">Drive Sales</div>
+        <div class="rr-phase-desc">Activations inside canteens and vibandas create trial and drive repeat purchase in-term.</div>
+        <div class="rr-phase-items">
+          <div class="rr-item">Kiosk activations</div>
+          <div class="rr-item">Canteen promotions</div>
+          <div class="rr-item">Vibanda around campus</div>
+        </div>
+      </div>
+
+      <div class="rr-phase">
+        <div class="rr-phase-num">05</div>
+        <div class="rr-phase-icon" style="background:rgba(255,255,255,0.07);">♻</div>
+        <div class="rr-phase-title">Sustain & Scale</div>
+        <div class="rr-phase-desc">Loyalty programmes and digital campaigns keep your brand alive between terms and across years.</div>
+        <div class="rr-phase-items">
+          <div class="rr-item">Competitions & prizes</div>
+          <div class="rr-item">Loyalty mechanics</div>
+          <div class="rr-item">Digital campaigns</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ════════════════════════════════════════════════════════════ -->
+<section class="why-section">
+  <div class="section-inner">
+    <div class="section-tag">Why The Insyder</div>
+    <h2 class="section-title">Access that money<br>alone cannot buy.</h2>
+    <p class="section-body">School access is the single biggest barrier to in-school retail. You need relationships with principals, trust from administrators, and a track record with parents. We have spent 20 years building exactly that.</p>
+
+    <div class="why-grid">
+      <div class="cred-list">
+        <div class="cred-item">
+          <div class="cred-icon">🏫</div>
+          <div>
+            <div class="cred-title">1,000-school verified network</div>
+            <div class="cred-sub">Immediate distribution across all counties — no cold-calling required.</div>
+          </div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">👨‍🏫</div>
+          <div>
+            <div class="cred-title">Multi-stakeholder relationships</div>
+            <div class="cred-sub">Students, teachers, administrators and parents — all accessible through The Insyder.</div>
+          </div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">🛒</div>
+          <div>
+            <div class="cred-title">Deep ISR category expertise</div>
+            <div class="cred-sub">We know the 200+ SKU basket, canteen economics and what drives sell-through in each category.</div>
+          </div>
+        </div>
+        <div class="cred-item">
+          <div class="cred-icon">📊</div>
+          <div>
+            <div class="cred-title">Measurable, reportable outcomes</div>
+            <div class="cred-sub">Distribution depth, sales uplift and brand awareness tracked and reported per school, per term.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="brand-wall">
+          <div class="bw-title">Brands we have taken into schools</div>
+          <div class="brand-logos">
+            <div class="brand-pill">Coca-Cola</div>
+            <div class="brand-pill">Safaricom</div>
+            <div class="brand-pill">Colgate</div>
+            <div class="brand-pill">+ More</div>
+          </div>
+        </div>
+
+        <div class="years-badge">
+          <div class="yb-num">20+</div>
+          <div class="yb-text">Years of high school marketing experience. The relationships, trust and institutional knowledge that make Canteen Connect work.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CASE STUDY ═════════════════════════════════════════════════════════ -->
+<section class="cs-section">
+  <div class="section-inner">
+    <div class="section-tag">Proof, Not Promise</div>
+    <h2 class="section-title">Canteen Connect<br>in the real world.</h2>
+    <p class="section-body">
+      Don't take our word for it. Here is what Canteen Connect delivered for Farmer's Choice in 2025 Term 1 — a live, measurable, in-school activation that reached tens of thousands of students across Kenya's national school events calendar.
+    </p>
+
+    <!-- Brand header bar -->
+    <div class="cs-brand-header">
+      <div class="cs-brand-badge">Farmer's Choice</div>
+      <div class="cs-brand-meta">
+        <div class="cs-brand-name">2025 In-School Activation — Term 1</div>
+        <div class="cs-brand-detail">KSSSA Drama Festivals &amp; National Finals · Nakuru &amp; Mombasa · April 8–12, 2025</div>
+      </div>
+      <div class="cs-proof-tag">Verified Results</div>
+    </div>
+
+    <!-- Key numbers strip -->
+    <div class="cs-stats-strip">
+      <div class="cs-stat">
+        <div class="cs-stat-num">30</div>
+        <div class="cs-stat-label">Schools<br>Reached</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-num">78K</div>
+        <div class="cs-stat-label">Students<br>Engaged</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-num">12</div>
+        <div class="cs-stat-label">Canteens<br>Listed</div>
+      </div>
+    </div>
+
+    <div class="cs-layout">
+
+      <!-- Left: details + what worked -->
+      <div>
+        <div class="cs-detail-grid">
+          <div class="cs-detail-chip">
+            <div class="cs-chip-label">Activation Type</div>
+            <div class="cs-chip-val">Drama Fest + Sports</div>
+          </div>
+          <div class="cs-detail-chip">
+            <div class="cs-chip-label">Locations</div>
+            <div class="cs-chip-val">Nakuru &amp; Mombasa</div>
+          </div>
+          <div class="cs-detail-chip">
+            <div class="cs-chip-label">Target Audience</div>
+            <div class="cs-chip-val">Ages 14–19</div>
+          </div>
+          <div class="cs-detail-chip">
+            <div class="cs-chip-label">Activation Period</div>
+            <div class="cs-chip-val">5 Days, 9am–5pm</div>
+          </div>
+          <div class="cs-detail-chip">
+            <div class="cs-chip-label">Engagement Mechanic</div>
+            <div class="cs-chip-val">Sausage Sizzle Dance</div>
+          </div>
+          <div class="cs-detail-chip">
+            <div class="cs-chip-label">Products Sampled</div>
+            <div class="cs-chip-val">Hot dogs, Smokies, Burgers</div>
+          </div>
+        </div>
+
+        <div class="cs-worked-list">
+          <div class="cs-worked-item">
+            <div class="cs-worked-num">01</div>
+            <div>
+              <div class="cs-worked-title">Teen engagement broke through the noise</div>
+              <div class="cs-worked-desc">The Sausage Sizzle Dance (Nakuru) and Pepeta Challenge (Mombasa) became the focal point of student activity — crowds of hundreds gathered at the Farmer's Choice activation station throughout the day.</div>
+            </div>
+          </div>
+          <div class="cs-worked-item">
+            <div class="cs-worked-num">02</div>
+            <div>
+              <div class="cs-worked-title">Brand visibility dominated the venue</div>
+              <div class="cs-worked-desc">Full branded setup — food truck, parasols, drums and tent — made Farmer's Choice the most visible brand at both national events, with prime footfall locations.</div>
+            </div>
+          </div>
+          <div class="cs-worked-item">
+            <div class="cs-worked-num">03</div>
+            <div>
+              <div class="cs-worked-title">Canteen listing extended the brand beyond the event</div>
+              <div class="cs-worked-desc">12 school canteens were formally listed during the activation — meaning the brand presence continued selling long after the food truck left the venue.</div>
+            </div>
+          </div>
+          <div class="cs-worked-item">
+            <div class="cs-worked-num">04</div>
+            <div>
+              <div class="cs-worked-title">Trade expansion unlocked a secondary revenue stream</div>
+              <div class="cs-worked-desc">On-site traders and hawkers were supplied at wholesale prices, creating an additional B2B sales layer that contributed meaningfully to overall sales performance.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: photo collage -->
+      <div>
+        <div class="cs-photo-strip">
+          <!-- Main photo: Smokies prize giving (uploaded image) -->
+          <div class="cs-photo cs-photo-main" style="background-image: url('DSC_0083.JPG'); background-color: #1a1a1a;">
+            <div class="cs-photo-overlay">
+              <div class="cs-photo-caption">Prize giving at Nakuru activation</div>
+            </div>
+          </div>
+          <!-- Secondary: food truck setup -->
+          <div class="cs-photo" style="background: linear-gradient(135deg, #E8520A 0%, #c44208 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; padding:1rem;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.8rem; color:white; line-height:1;">10,000</div>
+            <div style="font-size:0.72rem; font-weight:700; color:rgba(255,255,255,0.75); text-transform:uppercase; letter-spacing:0.1em; text-align:center;">Consumers engaged<br>Nakuru + Mombasa</div>
+          </div>
+          <!-- Secondary: student crowd stat -->
+          <div class="cs-photo" style="background: var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; padding:1rem;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:2.8rem; color:#F5C842; line-height:1;">5 Days</div>
+            <div style="font-size:0.72rem; font-weight:700; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:0.1em; text-align:center;">Continuous<br>activation</div>
+          </div>
+        </div>
+
+        <div class="cs-insight">
+          <div class="cs-insight-icon">💡</div>
+          <div>
+            <div class="cs-insight-title">The insight that changes the pitch</div>
+            <div class="cs-insight-text">
+              Farmer's Choice faced interference from competing title sponsors — Brookside in Mombasa, Indomie in Nakuru — who actively tried to restrict their activation. Despite being relocated at one event, the crowds followed the Farmer's Choice station. When your brand experience is strong enough, students move to find you. Canteen Connect builds that brand pull from the inside out.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ ROI ════════════════════════════════════════════════════════════════ -->
+<section class="roi-section">
+  <div class="section-inner">
+    <div class="section-tag">The Commercial Case</div>
+    <h2 class="section-title">This is not a cost.<br>It is an investment.</h2>
+    <p class="section-body">
+      Every shilling spent on Canteen Connect builds a distribution infrastructure that continues to deliver impressions and sell-through for every subsequent term — without additional media spend. Compare that to a TV burst that disappears the moment the flighting stops.
+    </p>
+
+    <div class="roi-grid">
+      <div class="roi-card roi-card-1">
+        <div class="roi-icon">📈</div>
+        <div class="roi-card-num">KES 1B+</div>
+        <div class="roi-card-label">Incremental sales at 1% share shift</div>
+        <div class="roi-card-desc">The middle-class ISR market is KES 108 billion per year. Capturing just 1% of your category's share in school canteens translates directly to over a billion shillings in brand sales.</div>
+      </div>
+
+      <div class="roi-card roi-card-2">
+        <div class="roi-icon">♾</div>
+        <div class="roi-card-num">3×</div>
+        <div class="roi-card-label">Sales cycles per year, built in</div>
+        <div class="roi-card-desc">The school calendar gives you three structured sales activation windows — Terms 1, 2 and 3. Unlike seasonal campaigns, each term resets with a new cohort of students encountering your brand for the first time.</div>
+      </div>
+
+      <div class="roi-card roi-card-3">
+        <div class="roi-icon">🏆</div>
+        <div class="roi-card-num">First Mover</div>
+        <div class="roi-card-label">Advantage in an uncontested channel</div>
+        <div class="roi-card-desc">No systematic in-school retail programme exists for most FMCG categories in Kenya. The brand that moves first owns the shelf, the loyalty and the lifetime value of 1.2 million young consumers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEXT STEPS ════════════════════════════════════════════════════════ -->
+<section class="steps-section">
+  <div class="section-inner">
+    <div class="section-tag">Getting Started</div>
+    <h2 class="section-title">Four steps from<br>boardroom to canteen.</h2>
+    <p class="section-body">We move fast. From the first conversation to an activated pilot, the process is structured, low-risk and built to prove results before you commit to scale.</p>
+
+    <div class="steps-row">
+      <div class="step-line"></div>
+
+      <div class="step-card">
+        <div class="step-circle">1</div>
+        <div class="step-title">Discovery Workshop</div>
+        <div class="step-desc">Half-day session to align on category goals, target school profile and pilot geography.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-circle">2</div>
+        <div class="step-title">Pilot Proposal</div>
+        <div class="step-desc">Costed plan for 50–100 schools with full Road Runner deployment and measurement framework.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-circle">3</div>
+        <div class="step-title">Pilot Execution</div>
+        <div class="step-desc">Road Runner launches at term start. Weekly reporting on distribution, visibility and sell-through.</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-circle">4</div>
+        <div class="step-title">Scale Decision</div>
+        <div class="step-desc">End-of-term review against KPIs. Data-backed scale decision across the full 1,000-school network.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ════════════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="cta-eyebrow">The Insyder · Canteen Connect</div>
+  <h2 class="cta-headline">YOUR COMPETITORS<br>HAVEN'T FOUND THIS YET.</h2>
+  <p class="cta-sub">
+    KES 135 billion. 1.2 million middle-class consumers. Three sales windows per year. An uncontested shelf. How long before your biggest competitor gets here first?
+  </p>
+  <a href="#" class="cta-btn">Let's Talk — Book a Workshop</a>
+</section>
+
+<!-- ══ FOOTER ═════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="logo-text">THE INSYDER<span style="color:#E8520A;">.</span></div>
+  <div>In-School Retail · Kenya · www.theinsyder.co.ke</div>
+  <div>Confidential — Not for Distribution</div>
+</footer>
+
+</body>
+</html>
